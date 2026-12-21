@@ -1,0 +1,92 @@
+
+#include <Servo.h> 
+ 
+// Create servo objects 
+Servo servo1; 
+Servo servo2; 
+Servo servo3; 
+Servo servo4; 
+ 
+// Joystick pins 
+int joy1X = A0; 
+int joy1Y = A1; 
+int joy2X = A2; 
+int joy2Y = A3; 
+ 
+// Servo pins 
+int servoPin1 = 3; 
+int servoPin2 = 5; 
+int servoPin3 = 6; 
+int servoPin4 = 9; 
+ 
+// Current servo positions 
+int pos1 = 90; 
+int pos2 = 90; 
+int pos3 = 90; 
+int pos4 = 90; 
+ 
+// Joystick sensitivity 
+int deadZone = 100;
+// Movement speed 
+int stepSize = 1; 
+ 
+void setup() 
+{ 
+  servo1.attach(servoPin1); 
+  servo2.attach(servoPin2); 
+  servo3.attach(servoPin3); 
+  servo4.attach(servoPin4); 
+ 
+  servo1.write(pos1); 
+  servo2.write(pos2); 
+  servo3.write(pos3); 
+  servo4.write(pos4); 
+ 
+  Serial.begin(9600); 
+} 
+ 
+void loop() 
+{ 
+  int x1 = analogRead(joy1X); 
+  int y1 = analogRead(joy1Y); 
+  int x2 = analogRead(joy2X); 
+  int y2 = analogRead(joy2Y); 
+ 
+  // Servo 1 control 
+  if (x1 > 512 + deadZone) 
+    pos1 += stepSize; 
+  else if (x1 < 512 - deadZone) 
+    pos1 -= stepSize; 
+ 
+  // Servo 2 control 
+  if (y1 > 512 + deadZone) 
+    pos2 += stepSize; 
+  else if (y1 < 512 - deadZone) 
+    pos2 -= stepSize; 
+ 
+  // Servo 3 control 
+  if (x2 > 512 + deadZone) 
+    pos3 += stepSize; 
+  else if (x2 < 512 - deadZone) 
+    pos3 -= stepSize; 
+ 
+  // Servo 4 control 
+  if (y2 > 512 + deadZone) 
+    pos4 += stepSize; 
+  else if (y2 < 512 - deadZone) 
+    pos4 -= stepSize; 
+ 
+  // Limit servo angles 
+  pos1 = constrain(pos1, 0, 180); 
+  pos2 = constrain(pos2, 0, 180); 
+  pos3 = constrain(pos3, 0, 180); 
+  pos4 = constrain(pos4, 0, 180); 
+ 
+  // Move servos 
+  servo1.write(pos1);
+ servo2.write(pos2); 
+  servo3.write(pos3); 
+  servo4.write(pos4); 
+ 
+  delay(15); 
+}
